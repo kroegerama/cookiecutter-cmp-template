@@ -6,7 +6,6 @@ import {{ cookiecutter.namespace }}.api.model.ApiConfig
 import {{ cookiecutter.namespace }}.api.pokeapi.Api
 import {{ cookiecutter.namespace }}.core.AppInitializer
 import {{ cookiecutter.namespace }}.core.PlatformConfig
-import com.kroegerama.openapi.kmp.gen.companion.createPlatformHttpClient
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoSet
 import dev.zacsweers.metro.Inject
@@ -35,15 +34,7 @@ class ApiInitializer(
     }
 
     private fun updateClient() {
-        Api.updateClient(
-            withLogging = platformConfig.isDebug,
-            createHttpClient = { apiDecorator ->
-                createPlatformHttpClient {
-                    apiDecorator()
-                    applyDecorators(platformConfig.httpClientDecorators)
-                }
-            }
-        ) {
+        Api.updateClient {
             defaultRequest {
                 headers {
                     append("app-version", apiConfig.versionName)
@@ -70,6 +61,8 @@ class ApiInitializer(
                     }
                 }
             }
+            // api client can be configured here
+            applyDecorators(platformConfig.httpClientDecorators)
         }
     }
 

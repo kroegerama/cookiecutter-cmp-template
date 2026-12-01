@@ -5,7 +5,12 @@ import Shared
 struct iOSApp: App {
     init() {
         #if DEBUG
-        Init.shared.doInitAll(isDebug: true)
+        Init.shared.doInitAll(
+            platformConfig: NetworkPlatformConfig(
+                isDebug: true,
+                httpClientDecorators: [],
+            )
+        )
         #else
         Init.shared.doInitAll(isDebug: false)
         #endif

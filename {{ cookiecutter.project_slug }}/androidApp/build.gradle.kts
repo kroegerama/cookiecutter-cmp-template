@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -8,16 +6,18 @@ plugins {
 android {
     namespace = "{{ cookiecutter.namespace }}"
     compileSdk {
-        version = release(37)
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
     }
 
     defaultConfig {
         applicationId = "{{ cookiecutter.application_id }}"
         minSdk {
-            version = release({{ cookiecutter.min_sdk }})
+            version = release(libs.versions.android.minSdk.get().toInt())
         }
         targetSdk {
-            version = release(37)
+            version = release(libs.versions.android.targetSdk.get().toInt())
         }
         versionCode = providers.gradleProperty("app.versionCode").get().toInt()
         versionName = providers.gradleProperty("app.versionName").get()
@@ -89,10 +89,5 @@ dependencies {
 }
 
 kotlin {
-    jvmToolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
-    compilerOptions {
-        jvmTarget = JvmTarget.JVM_21
-    }
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 }

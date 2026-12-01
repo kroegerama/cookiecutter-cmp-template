@@ -1,4 +1,3 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.multiplatform)
@@ -10,9 +9,7 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 
     compilerOptions {
         optIn.addAll(
@@ -29,13 +26,12 @@ kotlin {
     android {
         namespace = "com.jetbrains.kmpapp.shared"
         compileSdk {
-            version = release(37)
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
         }
         minSdk {
-            version = release(29)
-        }
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_21
+            version = release(libs.versions.android.minSdk.get().toInt())
         }
         androidResources {
             enable = true
@@ -43,20 +39,7 @@ kotlin {
         enableCoreLibraryDesugaring = true
     }
 
-    jvm {
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_21
-        }
-    }
-
-//    swiftPMDependencies {
-//        swiftPackage(
-//            url = url("https://github.com/pmusolino/wormholy.git"),
-//            version = from("2.4.0"),
-//            products = listOf(product("Wormholy")),
-//        )
-//        iosMinimumDeploymentTarget.set("18.5")
-//    }
+    jvm()
 
 //    iosArm64()
 //    iosSimulatorArm64()

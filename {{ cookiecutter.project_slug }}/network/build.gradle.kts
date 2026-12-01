@@ -1,5 +1,4 @@
 import de.undercouch.gradle.tasks.download.Download
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.time.OffsetDateTime
 
 plugins {
@@ -11,29 +10,22 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 
     android {
         namespace = "{{ cookiecutter.namespace }}.api"
         compileSdk {
-            version = release(37)
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
         }
         minSdk {
-            version = release({{ cookiecutter.min_sdk }})
-        }
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_21
+            version = release(libs.versions.android.minSdk.get().toInt())
         }
         enableCoreLibraryDesugaring = true
     }
 
-    jvm {
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_21
-        }
-    }
+    jvm()
 
     iosArm64()
     iosSimulatorArm64()
@@ -48,7 +40,6 @@ kotlin {
 
             implementation(libs.kotlinx.serialization.json)
             api(libs.kmpgen.companion)
-            implementation(libs.bundles.ktor)
             implementation(libs.bundles.arrow)
         }
         androidMain.dependencies {

@@ -8,9 +8,7 @@ val appVersionName = providers.gradleProperty("app.versionName")
 val appVersionCode = providers.gradleProperty("app.versionCode")
 
 kotlin {
-    jvmToolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 }
 
 val appVersionDir = layout.buildDirectory.dir("generated/appVersion")

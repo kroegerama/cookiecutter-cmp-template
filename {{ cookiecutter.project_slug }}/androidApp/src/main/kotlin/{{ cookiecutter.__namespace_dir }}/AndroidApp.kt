@@ -9,7 +9,7 @@ class AndroidApp : Application() {
         Init.initAll(
             PlatformConfig(
                 isDebug = BuildConfig.DEBUG,
-                httpClientDecorators = listOf(ChuckerDecorator(this))
+                httpClientDecorators = listOf(ChuckerDecorator(this)),
             )
         )
     }

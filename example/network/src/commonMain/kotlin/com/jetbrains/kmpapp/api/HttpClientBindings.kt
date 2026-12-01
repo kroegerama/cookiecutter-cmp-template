@@ -1,7 +1,7 @@
 package com.jetbrains.kmpapp.api
 
 import com.jetbrains.kmpapp.core.PlatformConfig
-import com.kroegerama.openapi.kmp.gen.companion.createPlatformHttpClient
+import com.kroegerama.openapi.kmp.gen.companion.createApiHttpClient
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
@@ -19,7 +19,8 @@ object HttpClientBindings {
     @Provides
     @SingleIn(AppScope::class)
     @ImageClient
-    fun provideImageClient(platformConfig: PlatformConfig): HttpClient = createPlatformHttpClient {
+    fun provideImageClient(platformConfig: PlatformConfig): HttpClient = createApiHttpClient {
+        // image client can be configured here
         applyDecorators(platformConfig.httpClientDecorators)
     }
 }
